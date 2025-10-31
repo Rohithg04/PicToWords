@@ -1,0 +1,453 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0b1120;
+  color: #f1f5f9;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Style */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#38bdf8, #818cf8);
+  border-radius: 5px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(15, 23, 42, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  animation: fadeDown 0.8s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+.logo span {
+  color: #38bdf8;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.nav-links li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: #1e293b;
+  color: #38bdf8;
+}
+
+/* =========================
+   HERO / HOME SECTION
+========================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 50px;
+  gap: 50px;
+  flex-wrap: wrap;
+  animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 300px;
+}
+.hero-text h1 {
+  font-size: 3rem;
+  color: #fff;
+  line-height: 1.3;
+}
+.hero-text p {
+  margin: 20px 0;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  max-width: 500px;
+}
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #0f172a;
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: opacity 0.3s, transform 0.2s;
+}
+.btn-primary:hover {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+.hero-image {
+  flex: 1;
+  text-align: center;
+}
+.hero-image img {
+  max-width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+}
+
+/* =========================
+   WHY US / FEATURES
+========================= */
+.why-us {
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(23, 28, 49, 0.6);
+}
+.why-us h2 {
+  font-size: 2.3rem;
+  color: #38bdf8;
+  margin-bottom: 40px;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  width: 85%;
+  margin: 0 auto;
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 30px;
+  transition: transform 0.3s, background 0.3s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.08);
+}
+.card h3 {
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.card p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+.about {
+  padding: 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+.about-text {
+  flex: 1;
+  min-width: 300px;
+}
+.about-text h2 {
+  font-size: 2.2rem;
+  color: #38bdf8;
+  margin-bottom: 20px;
+}
+.about-text p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+.about-img {
+  flex: 1;
+  text-align: center;
+}
+.about-img img {
+  max-width: 80%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(129, 140, 248, 0.25);
+}
+
+/* =========================
+   UPLOAD SECTION
+========================= */
+.upload {
+  text-align: center;
+  padding: 100px 20px;
+}
+.upload h2 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 20px;
+}
+.upload p {
+  color: #cbd5e1;
+  margin-bottom: 30px;
+}
+.upload-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 50px;
+  width: 60%;
+  margin: auto;
+  border-radius: 10px;
+  border: 1px dashed #38bdf8;
+}
+
+/* Buttons for OCR Result */
+.output-buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.output-buttons button {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #0f172a;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.3s;
+}
+.output-buttons button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================
+   COPY & DOWNLOAD BUTTONS
+========================= */
+.text-output textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  resize: none;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+.btn-secondary {
+  background: linear-gradient(90deg, #818cf8, #38bdf8);
+  border: none;
+  color: #0f172a;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.btn-secondary:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact {
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(30, 41, 59, 0.6);
+}
+.contact h2 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 30px;
+}
+.contact form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.contact input,
+.contact textarea {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.contact button {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.contact button:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   TESTIMONIAL
+========================= */
+.testimonial {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 70px 20px;
+  text-align: center;
+}
+.testimonial h2 {
+  font-size: 2rem;
+  color: #818cf8;
+  margin-bottom: 30px;
+}
+.testimonial-box {
+  max-width: 600px;
+  margin: auto;
+  color: #cbd5e1;
+  font-size: 1rem;
+  padding: 30px;
+  border-left: 4px solid #38bdf8;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+.testimonial-box span {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 25px 0;
+  background: rgba(15, 23, 42, 0.8);
+  color: #a0adbe;
+  font-size: 0.9rem;
+}
+.footer-links {
+  margin-bottom: 10px;
+}
+.footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  margin: 0 5px;
+}
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero,
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+  .upload-box {
+    width: 90%;
+  }
+  .why-grid {
+    width: 95%;
+  }
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+/* Why VisionText AI Stands Out */
+.why-unique {
+  background: linear-gradient(135deg, #e8f0f2, #ffffff);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.why-unique h2 {
+  font-size: 2em;
+  color: #101820;
+  margin-bottom: 30px;
+}
+
+.unique-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.unique-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: 0.4s ease;
+}
+
+.unique-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.unique-card i {
+  font-size: 2.5em;
+  color: #00adb5;
+  margin-bottom: 15px;
+}
+
+.unique-card h3 {
+  margin-bottom: 10px;
+  color: #101820;
+}
+
+.unique-card p {
+  color: #555;
+  font-size: 0.95em;
+}

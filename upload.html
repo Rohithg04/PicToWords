@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload | VisionText AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Vision<span>Text</span> AI</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="upload.html" class="active">Upload</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="upload">
+    <h2>Upload Your Image</h2>
+    <p>Extract text from your image using AI-powered OCR technology.</p>
+
+    <div class="upload-box">
+      <input type="file" id="imageInput" accept="image/*" />
+      <br /><br />
+      <img id="preview" src="#" alt="Image Preview" style="display: none; max-width: 100%; border-radius: 8px;" />
+      <br /><br />
+
+      <button class="btn-primary" onclick="processImage()">Extract Text</button>
+
+      <!-- Extracted Text Display -->
+      <div class="text-output" style="margin-top: 30px;">
+        <textarea id="extractedText" placeholder="Extracted text will appear here..." rows="6" readonly></textarea>
+
+        <div class="action-buttons" style="margin-top: 15px;">
+          <button class="btn-secondary" onclick="copyText()">Copy Text</button>
+          <button class="btn-secondary" onclick="downloadText()">Download Text</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a> |
+      <a href="features.html">Features</a>
+    </div>
+    <p>© 2025 VisionText AI. Designed by Team Visioners.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
